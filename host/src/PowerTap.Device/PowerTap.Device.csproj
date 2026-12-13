@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(PowerTapWindowsTfm)</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <IsAotCompatible>true</IsAotCompatible>
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="PowerTap.Tests" />
+    <ProjectReference Include="../PowerTap.Contracts/PowerTap.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" Version="3.37.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.86.0">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- protocomm and wifi_provisioning messages from ESP-IDF (Apache-2.0). Messages only, no gRPC services. -->
+    <Protobuf Include="Protocomm/Protos/*.proto" ProtoRoot="Protocomm/Protos" GrpcServices="None" Access="Internal" />
+  </ItemGroup>
+</Project>

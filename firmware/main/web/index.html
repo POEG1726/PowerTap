@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerTap</title>
+<style>
+:root { color-scheme: light dark; --accent: #0a7cff; }
+body { font-family: system-ui, "Segoe UI", "Microsoft YaHei", sans-serif; margin: 0; padding: 16px; max-width: 520px; margin-inline: auto; }
+h1 { font-size: 18px; margin: 0 0 12px; }
+.big { font-size: 56px; font-weight: 600; line-height: 1; }
+.big small { font-size: 20px; font-weight: 400; opacity: .7; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
+.cell { border: 1px solid #8884; border-radius: 8px; padding: 8px; }
+.cell b { display: block; font-size: 18px; }
+.cell span { font-size: 12px; opacity: .7; }
+button, select { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid #8886; }
+#relay { width: 100%; padding: 14px; font-size: 18px; border: 0; color: #fff; background: #888; }
+#relay.on { background: #1a8f3c; } #relay.off { background: #b3261e; }
+section { margin-top: 20px; } .muted { opacity: .7; font-size: 13px; } .warn { color: #b3261e; }
+</style>
+</head>
+<body>
+<h1>PowerTap <span id="link" class="muted">连接中…</span></h1>
+<div class="big"><span id="p">--</span><small> W</small></div>
+<div class="grid">
+  <div class="cell"><b id="v">--</b><span>电压 V</span></div>
+  <div class="cell"><b id="i">--</b><span>电流 A</span></div>
+  <div class="cell"><b id="pf">--</b><span>功率因数</span></div>
+  <div class="cell"><b id="hz">--</b><span>频率 Hz</span></div>
+  <div class="cell"><b id="wh">--</b><span>累计 kWh</span></div>
+  <div class="cell"><b id="t">--</b><span>芯片温度 °C</span></div>
+</div>
+<div id="oc" class="warn" hidden>过流跳闸：负载已断开，确认负载后手动合闸。</div>
+<button id="relay">--</button>
+
+<section>
+  <label>上电状态
+    <select id="pon">
+      <option value="last">恢复上次状态</option>
+      <option value="off">总是断开</option>
+      <option value="on">总是闭合</option>
+    </select>
+  </label>
+  <button id="ereset">电量清零</button>
+</section>
+
+<section>
+  <div>固件 <span id="fw">--</span> · <span id="ota" class="muted"></span></div>
+  <p><input type="file" id="bin" accept=".bin"> <button id="up">上传固件</button></p>
+  <div id="upmsg" class="muted"></div>
+  <p class="muted">升级后设备重启。新固件需要在 10 分钟内收到局域网访问才会被确认，否则自动回滚。保持本页打开即可。</p>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+let relayOn = false;
+function show(s) {
+  $('p').textContent = s.valid ? s.p.toFixed(1) : '--';
+  $('v').textContent = s.valid ? s.v.toFixed(1) : '--';
+  $('i').textContent = s.valid ? s.i.toFixed(3) : '--';
+  $('pf').textContent = s.valid ? s.pf.toFixed(2) : '--';
+  $('hz').textContent = s.valid ? s.hz.toFixed(2) : '--';
+  $('wh').textContent = (s.wh / 1000).toFixed(3);
+  $('t').textContent = s.temp == null || isNaN(s.temp) ? '--' : s.temp.toFixed(0);
+  relayOn = s.relay;
+  $('relay').textContent = s.relay ? '已闭合（点击断开）' : '已断开（点击闭合）';
+  $('relay').className = s.relay ? 'on' : 'off';
+  $('oc').hidden = !s.oc;
+}
+function ws() {
+  const w = new WebSocket(`ws://${location.host}/ws`);
+  w.onopen = () => $('link').textContent = '实时';
+  w.onmessage = e => show(JSON.parse(e.data));
+  w.onclose = () => { $('link').textContent = '重连中…'; setTimeout(ws, 2000); };
+}
+async function post(url, body) {
+  const r = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body || {})});
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+async function info() {
+  const i = await (await fetch('/api/info')).json();
+  $('fw').textContent = i.fw;
+  $('ota').textContent = i.ota_state === 'pending' ? '待确认' : '';
+  $('pon').value = i.power_on;
+}
+$('relay').onclick = () => post('/api/relay', {on: !relayOn});
+$('pon').onchange = e => post('/api/config', {power_on: e.target.value});
+$('ereset').onclick = () => confirm('确定把累计电量清零？') && post('/api/energy/reset');
+$('up').onclick = async () => {
+  const f = $('bin').files[0];
+  if (!f) return;
+  $('upmsg').textContent = '上传中…';
+  try {
+    const r = await fetch('/api/ota', {method: 'POST', body: f});
+    if (!r.ok) throw new Error(await r.text());
+    $('upmsg').textContent = '已写入，设备重启中…';
+    setTimeout(() => location.reload(), 15000);
+  } catch (e) { $('upmsg').textContent = '失败：' + e.message; }
+};
+fetch('/api/state').then(r => r.json()).then(show);
+info();
+ws();
+</script>
+</body>
+</html>

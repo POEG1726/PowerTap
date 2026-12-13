@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(PowerTapWindowsTfm)</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.1.0" />
+    <Using Include="Xunit" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
+    <ProjectReference Include="../../src/PowerTap.Contracts/PowerTap.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PowerTap.Device\PowerTap.Device.csproj" />
+    <ProjectReference Include="..\..\src\PowerTap.Service\PowerTap.Service.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Reference request bytes from ESP-IDF's generated Python modules; regenerate with golden/make_golden.py. -->
+    <None Include="golden/golden.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

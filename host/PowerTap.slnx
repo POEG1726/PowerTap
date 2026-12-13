@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PowerTap.App/PowerTap.App.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/PowerTap.Contracts/PowerTap.Contracts.csproj" />
+    <Project Path="src/PowerTap.Device/PowerTap.Device.csproj" />
+    <Project Path="src/PowerTap.Service/PowerTap.Service.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PowerTap.Tests/PowerTap.Tests.csproj" />
+  </Folder>
+</Solution>

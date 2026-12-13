@@ -1,0 +1,10 @@
+{
+  "session_command": "5203a20100",
+  "scan_start": "520408012078",
+  "scan_status": "0802",
+  "scan_result_0_4": "080472021004",
+  "scan_result_4_2": "0804720408041002",
+  "set_config": "080262150a06546573744150120b70617373776f7264313233",
+  "apply_config": "0804",
+  "get_status": "5200"
+}

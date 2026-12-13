@@ -1,0 +1,112 @@
+menu "PowerTap"
+
+    menu "Pins"
+        config PT_PIN_RELAY_IN1
+            int "H-bridge IN1 (set direction)"
+            range 0 21
+            default 6
+        config PT_PIN_RELAY_IN2
+            int "H-bridge IN2 (reset direction)"
+            range 0 21
+            default 7
+        config PT_RELAY_SWAP_POLARITY
+            bool "Swap IN1/IN2 meaning (coil wired reversed)"
+            default n
+        config PT_PIN_BUTTON
+            int "Button GPIO (active low, internal pull-up), -1 = none"
+            range -1 21
+            default 9
+        config PT_PIN_CF1
+            int "BL0942 CF1 (over-current logic output), -1 = not connected"
+            range -1 21
+            default -1
+    endmenu
+
+    menu "BL0942"
+        choice PT_BL0942_IF
+            prompt "BL0942 interface"
+            default PT_BL0942_SPI
+            config PT_BL0942_UART
+                bool "UART"
+            config PT_BL0942_SPI
+                bool "SPI"
+        endchoice
+
+        config PT_BL0942_ADDR
+            int "Device address (A2,A1) 0..3; SSOP10 = 0"
+            range 0 3
+            default 0
+
+        config PT_BL0942_UART_NUM
+            int "UART port"
+            depends on PT_BL0942_UART
+            range 0 1
+            default 1
+        config PT_BL0942_UART_RX
+            int "UART RX GPIO (from BL0942 TX)"
+            depends on PT_BL0942_UART
+            default 4
+        config PT_BL0942_UART_TX
+            int "UART TX GPIO (to BL0942 RX)"
+            depends on PT_BL0942_UART
+            default 5
+        config PT_BL0942_BAUD
+            int "Baud rate set by SCLK_BPS pin (4800 or 9600)"
+            depends on PT_BL0942_UART
+            default 4800
+
+        config PT_BL0942_SPI_SCLK
+            int "SPI SCLK GPIO"
+            depends on PT_BL0942_SPI
+            default 4
+        config PT_BL0942_SPI_MOSI
+            int "SPI MOSI GPIO (to BL0942 SDI)"
+            depends on PT_BL0942_SPI
+            default 5
+        config PT_BL0942_SPI_MISO
+            int "SPI MISO GPIO (from BL0942 SDO)"
+            depends on PT_BL0942_SPI
+            default 3
+        config PT_BL0942_SPI_CS
+            int "SPI CS GPIO, -1 = tied low"
+            depends on PT_BL0942_SPI
+            default -1
+    endmenu
+
+    menu "Calibration (datasheet formulas, verify with a power meter)"
+        config PT_COEF_V_X10
+            int "Voltage coefficient, LSB per volt x10"
+            default 146529
+        config PT_COEF_I
+            int "Current coefficient, LSB per ampere"
+            default 251213
+        config PT_COEF_P_X10
+            int "Active power coefficient, LSB per watt x10"
+            default 5751
+        config PT_COEF_J_PER_CF_X10
+            int "Energy per CF pulse, joule x10"
+            default 7293
+    endmenu
+
+    menu "Protection and behaviour"
+        config PT_OVERCURRENT_DA
+            int "Software over-current trip, 0.1 A units"
+            default 160
+        config PT_CF1_TRIP_PERCENT
+            int "CF1 hardware trip threshold, percent of software trip"
+            default 125
+        config PT_CF1_BLANK_MS
+            int "Ignore CF1 after closing the relay (inrush), ms"
+            default 1000
+        config PT_OTA_CONFIRM_TIMEOUT_S
+            int "New firmware must pass self-test within (s), else roll back"
+            default 600
+        config PT_PROV_TIMEOUT_S
+            int "Provisioning mode timeout when old credentials exist (s)"
+            default 600
+        config PT_HOSTNAME
+            string "mDNS host name"
+            default "powertap"
+    endmenu
+
+endmenu

@@ -1,0 +1,64 @@
+<UserControl
+    x:Class="PowerTap.App.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer>
+        <StackPanel Padding="32,24" Spacing="16" MaxWidth="900" HorizontalAlignment="Left">
+            <TextBlock Text="实时读数" Style="{StaticResource PageTitle}" />
+
+            <InfoBar x:Name="StatusBar" IsOpen="False" IsClosable="False" />
+
+            <Border Style="{StaticResource CardStyle}" Padding="24,20">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="有功功率" Style="{StaticResource LabelText}" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock x:Name="PowerText" Text="--" FontSize="64" FontWeight="SemiBold" Foreground="{ThemeResource PInk}" />
+                        <TextBlock Text="W" FontSize="28" Foreground="{ThemeResource PSub}" VerticalAlignment="Bottom" Margin="0,0,0,12" />
+                    </StackPanel>
+                    <TextBlock x:Name="UpdatedText" Style="{StaticResource LabelText}" />
+                </StackPanel>
+            </Border>
+
+            <Grid ColumnSpacing="12" RowSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="2"><TextBlock Text="电压" Style="{StaticResource LabelText}" /><TextBlock x:Name="VoltageText" Text="--" Style="{StaticResource ValueText}" /></StackPanel>
+                </Border>
+                <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="2"><TextBlock Text="电流" Style="{StaticResource LabelText}" /><TextBlock x:Name="CurrentText" Text="--" Style="{StaticResource ValueText}" /></StackPanel>
+                </Border>
+                <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="2"><TextBlock Text="功率因数" Style="{StaticResource LabelText}" /><TextBlock x:Name="PfText" Text="--" Style="{StaticResource ValueText}" /></StackPanel>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="2"><TextBlock Text="频率" Style="{StaticResource LabelText}" /><TextBlock x:Name="FrequencyText" Text="--" Style="{StaticResource ValueText}" /></StackPanel>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="2"><TextBlock Text="累计电量" Style="{StaticResource LabelText}" /><TextBlock x:Name="EnergyText" Text="--" Style="{StaticResource ValueText}" /></StackPanel>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="2"><TextBlock Text="继电器（只读）" Style="{StaticResource LabelText}" /><TextBlock x:Name="RelayText" Text="--" Style="{StaticResource ValueText}" /></StackPanel>
+                </Border>
+                <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="2"><TextBlock Text="链路" Style="{StaticResource LabelText}" /><TextBlock x:Name="LinkText" Text="--" Style="{StaticResource ValueText}" /></StackPanel>
+                </Border>
+                <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="2"><TextBlock Text="WiFi 信号强度" Style="{StaticResource LabelText}" /><TextBlock x:Name="RssiText" Text="--" Style="{StaticResource ValueText}" /></StackPanel>
+                </Border>
+                <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="2"><TextBlock Text="固件版本" Style="{StaticResource LabelText}" /><TextBlock x:Name="FirmwareText" Text="--" Style="{StaticResource ValueText}" /></StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

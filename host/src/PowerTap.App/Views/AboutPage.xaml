@@ -1,0 +1,38 @@
+<UserControl
+    x:Class="PowerTap.App.Views.AboutPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer>
+        <StackPanel Padding="32,24" Spacing="16" MaxWidth="760" HorizontalAlignment="Left">
+            <TextBlock Text="关于" Style="{StaticResource PageTitle}" />
+
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="PowerTap" Style="{StaticResource SectionText}" />
+                    <TextBlock x:Name="VersionText" Style="{StaticResource BodyText}" />
+                    <TextBlock Style="{StaticResource BodyText}" Foreground="{ThemeResource PSub}"
+                               Text="测量这台电脑从墙上取的功率。继电器只能在设备上操作（按钮、网页或 BLE），本程序不提供通断。" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="共享内存" Style="{StaticResource SectionText}" />
+                    <TextBlock Style="{StaticResource BodyText}" IsTextSelectionEnabled="True"
+                               Text="名称：Global\PowerTap（后台服务创建，4096 字节，所有程序只读）。服务以控制台方式运行时为 Local\PowerTap。" />
+                    <TextBlock Style="{StaticResource BodyText}" IsTextSelectionEnabled="True"
+                               Text="字段说明：docs/shared-memory.md。C 头文件：host/include/powertap_shm.h。示例：host/examples/read_shm.py、host/examples/ReadShm.cs。" />
+                    <TextBlock x:Name="ShmInUseText" Style="{StaticResource LabelText}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="后台服务" Style="{StaticResource SectionText}" />
+                    <TextBlock x:Name="ServiceText" Style="{StaticResource BodyText}" IsTextSelectionEnabled="True" Text="正在查询…" />
+                    <Button Content="刷新" Click="OnRefresh" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

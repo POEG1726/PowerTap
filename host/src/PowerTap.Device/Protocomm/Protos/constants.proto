@@ -1,0 +1,20 @@
+// Copied from ESP-IDF v5.5.4 components/protocomm/proto/constants.proto
+// SPDX-FileCopyrightText: Espressif Systems (Shanghai) CO LTD
+// SPDX-License-Identifier: Apache-2.0
+// Local change: the csharp_namespace option below. It does not affect the wire format.
+syntax = "proto3";
+
+option csharp_namespace = "PowerTap.Device.Protocomm.Proto";
+
+/* Allowed values for the status
+ * of a protocomm instance */
+enum Status {
+    Success = 0;
+    InvalidSecScheme = 1;
+    InvalidProto = 2;
+    TooManySessions = 3;
+    InvalidArgument = 4;
+    InternalError = 5;
+    CryptoError = 6;
+    InvalidSession = 7;
+}
