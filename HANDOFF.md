@@ -14,7 +14,12 @@
 - 说明见 `docs/firmware.md`。
 
 ### 上位机（`host/`）
-- 见下文“上位机”一节。
+- 由 4 个项目组成：`PowerTap.Contracts`（共享内存布局）、`PowerTap.Device`（WebSocket、BLE、protocomm 配网）、`PowerTap.Service`（Windows 服务，写 `Global\PowerTap`）、`PowerTap.App`（WinUI 3，首页 / 配网 / 关于）。
+- 37 个 xUnit 测试全部通过。protocomm 报文与 ESP-IDF 参考实现生成的字节逐一比对，完全一致。
+- `pwsh host/publish.ps1` 用 AOT 发布服务和 App 到 `host/artifacts/`，没有警告。这个脚本会把 VS Installer 目录加进 PATH，因为 AOT 链接时要用到 vswhere。
+- 冒烟测试：服务以控制台模式运行，Python 示例能读到 `Local\PowerTap`。
+- 安装服务：`PowerTap.Service.exe --install`（需要管理员权限）。共享内存格式见 `docs/shared-memory.md`；C、C#、Python 读取示例在 `host/include` 和 `host/examples`。
+- WinRT BLE 部分（扫描、配网传输、数据订阅）只保证能编译，还没有用硬件验证过。
 
 ## 本轮决定（2026-12-13 夜，用户授权我自行决定，请审阅）
 
@@ -58,3 +63,4 @@
 - 画图约定：除 GND 用符号外，所有网络用网络标签；晶振电路用 0402，其他阻容用 0603；天线暂不放；U4（DRV8837C）和 U5（TC118S）都画上，只贴一颗。
 - 待办：核对 K1 封装的线圈脚和触点脚；补 U1 供应商编号；放天线；开始 PCB。
 - 2026-12-13 修改：VDD_SPI 按乐鑫官方做法改为独立网络 + 1 µF；按键改接 GPIO9 兼作 BOOT（网络 KEY_BOOT），GPIO8 加 10 kΩ 上拉，新增 4P 烧录排针 H3（3V3、TXD、RXD、GND）。“无烧录口、只走 OTA”的约束已取消。
+- 2026-12-13 修改：BL0942 改用三线 SPI（SEL 接 3V3；SCLK=GPIO4，SDI=GPIO5，SDO=GPIO3），CF1 改接 GPIO10。固件默认接口已切到 SPI。
